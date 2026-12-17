@@ -1,9 +1,10 @@
-#  Infrastructure portfolio 
-## Technology Stack
+<div align="center">
+<h1>  Infrastructure portfolio </h1> 
+   <h2> Technology Stack </h2>
+</div>
+<div align="center"><img src="static/neon_fintech.png" alt="Production Cluster" width="220"></div>
 
-<p align="center">
-  <img src="static/neon_fintech.png" alt="Логотип" width="220">
-</p>
+<div align="center">
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
@@ -15,7 +16,7 @@
 
 ![License](https://img.shields.io/github/license/alexmaksimov-dev/infrastructure-portfolio)
 ![Last Commit](https://img.shields.io/github/last-commit/alexmaksimov-dev/infrastructure-portfolio)
-
+</div>
 
 
 Every trading day begins long before the opening bell.
@@ -29,7 +30,7 @@ Built around practical experience at Moscow Exchange, it covers Kubernetes, netw
 
 Because when the market opens, infrastructure should already be doing its job.
 
-## **Infrastructure Overview
+## Infrastructure Overview
 ### Production Environment
 
 ### How it works? 
