@@ -11,6 +11,60 @@ spec:
           repoURL: https://northstar/platform/k8s/base-helm-chart.git
           revision: dev
           directories:
+            - path: "services/agent-platform/*"
+            - path: "services/vehicle-insurance/*"
+            - path: "services/mortgage-platform/*"
+            - path: "services/motor-liability/*"
+            - path: "services/backoffice/*"
+            - path: "services/platform-engineering/*"
+            - path: "services/property-insurance/*"
+            - path: "services/document-platform/*"
+
+      - list:
+          elements:
+          - namespace: dev
+          - namespace: test
+
+
+  template:
+    metadata:
+      name: 'k8s1-{{ namespace }}-{{ path.basename }}'
+    spec:
+      project: "{{ path[1] }}"
+
+      source:
+        repoURL: https://northstar/platform/k8s/base-helm-chart.git
+        targetRevision: dev
+        path: "{{ path }}"
+        helm:
+          parameters:
+          - name: "namespace"
+            value: "{{ namespace }}"
+          - name: "TAG"
+            value: "{{ namespace }}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ namespace }}"
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: appset-dev
+  namespace: argocd
+spec:
+  generators:
+  - matrix:
+      generators:
+      - git:
+          repoURL: https://northstar/platform/k8s/base-helm-chart.git
+          revision: dev
+          directories:
             - path: "services-rc/agent-platform/*"
             - path: "services-rc/vehicle-insurance/*"
             - path: "services-rc/mortgage-platform/*"

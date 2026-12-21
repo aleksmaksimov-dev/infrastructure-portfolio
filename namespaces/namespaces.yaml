@@ -1,0 +1,109 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: loki
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: logs
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ingress-nginx
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev1
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev2
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev3
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev4
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev5
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev6
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev7
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev8
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev9
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev10
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev11
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev12
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rc
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hf
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: test
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hoppscotch
