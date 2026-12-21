@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: appset-resource
+  namespace: argocd
+spec:
+  generators:
+  - git:
+      repoURL: https://northstar/platform/k8s/base-helm-chart.git
+      revision: dev
+      directories:
+        - path: "infra/resources"
+        - path: "infra/prom"
+        - path: "infra/vk-connector"
+        - path: "infra/cronjob"
+        - path: "infra/hoppscotch"
+        - path: "infra/wg-gen"
+        - path: "infra/wg-gen-front"
+
+
+  template:
+    metadata:
+      name: 'k8s1-{{ path[1] }}'
+    spec:
+      project: 'resources'
+      source:
+        repoURL: https://northstar/platform/k8s/base-helm-chart.git
+        targetRevision: dev
+        path: "{{ path }}"
+      destination:
+        server: https://kubernetes.default.svc
+

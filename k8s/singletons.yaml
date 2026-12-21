@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: appset-singleton
+  namespace: argocd
+spec:
+  generators:
+  - git:
+      repoURL: https://northstar/platform/k8s/base-helm-chart.git
+      revision: dev
+      directories:
+      - path: "singletons/*"
+  template:
+    metadata:
+      name: "{{ path.basename }}"
+    spec:
+      project: "singleton"
+      source:
+        repoURL: https://northstar/platform/k8s/base-helm-chart.git
+        targetRevision: dev
+        path: "{{ path }}"
+      destination:
+        server: https://kubernetes.default.svc
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true

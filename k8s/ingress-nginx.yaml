@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - Validate=false
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+      - RespectIgnoreDifferences=true
+      - Replace=false
+      - ApplyOutOfSyncOnly=tre
+      - ServerSideApply=trueu
+  project: "ingress"
+  sources:
+    - repoURL: https://northstar/api/v4/projects/173/packages/helm/stable
+      chart: ingress-nginx
+      targetRevision: 4.11.2
+      helm:
+        valueFiles:
+          - $v/infra/ingress-nginx/values.yaml
+    - repoURL: https://northstar/platform/k8s/base-helm-chart.git
+      targetRevision: dev
+      ref: v
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ingress-nginx
+  revisionHistoryLimit: 5

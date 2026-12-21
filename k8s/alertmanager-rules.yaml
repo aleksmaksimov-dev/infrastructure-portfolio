@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: alertmanager-rules
+  namespace: argocd
+spec:
+  project: monitoring
+  source:
+    repoURL: 'https://northstar/platform/k8s/base-helm-chart.git'
+    targetRevision: dev
+    path: infra/alertmanager-rules
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

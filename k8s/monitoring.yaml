@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - Validate=false
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+      - RespectIgnoreDifferences=true
+      - Replace=false
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
+  project: "monitoring"
+  sources:
+    - repoURL: "https://northstar/api/v4/projects/170/packages/helm/stable"
+      targetRevision: 62.3.1
+      chart: kube-prometheus-stack
+      helm:
+        releaseName: monitoring
+        valueFiles:
+          - $v/infra/monitoring/values.yaml
+    - repoURL: https://northstar/platform/k8s/base-helm-chart.git
+      targetRevision: dev
+      ref: v
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  revisionHistoryLimit: 5
+  ignoreDifferences:
+    - jsonPointers:
+        - /spec/volumeName
+        - /spec/storageClassName
+      kind: PersistentVolumeClaim

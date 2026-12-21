@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: loki
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - Validate=false
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+      - RespectIgnoreDifferences=true
+      - Replace=false
+      - ApplyOutOfSyncOnly=tre
+      - ServerSideApply=trueu
+  project: "monitoring"
+  sources:
+    - repoURL: https://northstar/api/v4/projects/171/packages/helm/stable
+      chart: loki
+      targetRevision: 1.0.0
+      helm:
+        valueFiles:
+          - $v/infra/logs/values.yaml
+    - repoURL: https://northstar/platform/k8s/base-helm-chart.git
+      targetRevision: dev
+      ref: v
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: logs
+  revisionHistoryLimit: 5
