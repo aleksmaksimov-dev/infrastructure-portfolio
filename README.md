@@ -36,7 +36,7 @@ Because when the market opens, infrastructure should already be doing its job.
 ### How it works? 
 
 <div align="center">
-  <img src="static/k8s_infra_prod.drawio.png" alt="Production Cluster">
+  <img src="static/k8s_infra_prod.png" alt="Production Cluster">
 </div>
 The infrastructure is built around a distributed, highly available distributed Proxmox VE cluster spanning three geographically separate data centers. The data centers are interconnected through a VXLAN overlay network, providing Layer 2 connectivity across the distributed environment. The cluster provides the virtualization foundation for Kubernetes, which serves as the primary application platform.
 
@@ -50,7 +50,7 @@ After processing the incoming connection, HAProxy forwards traffic to the NodePo
 ### Development Environment
 
 <div align="center">
-  <img src="static/k8s_infra_dev.drawio.png" alt="Dev Cluster">
+  <img src="static/k8s_infra_dev.png" alt="Dev Cluster">
 </div>
 
 The development environment follows the same underlying infrastructure architecture as the primary Kubernetes environment, providing a consistent platform for application development and testing.
