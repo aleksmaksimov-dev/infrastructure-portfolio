@@ -2,7 +2,7 @@
 <h1>  Infrastructure portfolio </h1> 
    <h2> Technology Stack </h2>
 </div>
-<div align="center"><img src="static/neon_fintech.png" alt="Production Cluster" width="220"></div>
+<div align="center"><img src="static/banner.png" alt="Production Cluster"></div>
 
 <div align="center">
 
@@ -14,8 +14,8 @@
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
 
-![License](https://img.shields.io/github/license/alexmaksimov-dev/infrastructure-portfolio)
-![Last Commit](https://img.shields.io/github/last-commit/alexmaksimov-dev/infrastructure-portfolio)
+![License](https://img.shields.io/github/license/aleksmaksimov-dev/infrastructure-portfolio)
+![Last Commit](https://img.shields.io/github/last-commit/aleksmaksimov-dev/infrastructure-portfolio)
 </div>
 
 
